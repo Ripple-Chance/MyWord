@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 生词本 Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Vocabulary Agent</p>
+        <h1>AI 生词本 Agent</h1>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span>最新查询：<strong id="latestQuery">暂无</strong></span>
+        <span>查询次数：<strong id="queryCount">0</strong></span>
+        <span>收藏：<strong id="favoriteCount">0</strong></span>
+      </div>
+    </header>
+
+    <nav class="quick-nav" aria-label="快捷导航">
+      <button class="nav-btn active" id="analysisNav" type="button">学习分析</button>
+      <button class="nav-btn" id="allNotebookNav" type="button">全部单词本</button>
+      <button class="nav-btn" id="todayNotebookNav" type="button">今日单词本</button>
+      <label class="date-jump">
+        按日期查看
+        <input id="notebookDate" type="date">
+      </label>
+      <button class="nav-btn" id="dateNotebookNav" type="button">跳转</button>
+    </nav>
+
+    <main id="analysisPage" class="analysis-grid">
+      <div class="analysis-left">
+        <section class="workspace">
+          <div class="toolbar">
+            <div class="input-title">
+              <p class="eyebrow">Input</p>
+              <h2>输入文章、单词、短语或学习指令</h2>
+            </div>
+            <label class="select-label">
+              考试模式
+              <select id="examType">
+                <option value="postgraduate">考研</option>
+                <option value="gaokao">高考</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="input-panel" id="inputPanel">
+            <textarea id="articleText" spellcheck="false" placeholder="可以输入文章、单词、短语，或“帮我总结 break 常考短语搭配”"></textarea>
+            <div class="attachment-row">
+              <label class="add-image-btn" title="添加图片">
+                <input id="imageInput" type="file" accept="image/*" multiple>
+                <span aria-hidden="true">+</span>
+              </label>
+              <div id="imagePreviewList" class="image-preview-list" aria-live="polite"></div>
+              <span class="paste-hint">支持拖拽、点击添加或直接粘贴图片</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="analyzeBtn" type="button">开始分析</button>
+            <button class="secondary" id="notebookBtn" type="button">查看单词本</button>
+          </div>
+        </section>
+
+        <section class="text-preview">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Recognized Text</p>
+              <h2>全文识别结果</h2>
+            </div>
+            <span class="hint">识别出的生词会被高亮</span>
+          </div>
+          <div id="recognizedText" class="highlight-text">完成一次识别后，这里会展示全文并高亮生词位置。</div>
+        </section>
+
+        <aside class="agent-panel">
+          <h2>Agent 运行状态</h2>
+          <ol id="agentSteps">
+            <li>等待输入</li>
+          </ol>
+        </aside>
+      </div>
+
+      <section class="results-section" id="resultsSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Vocabulary Table</p>
+            <h2>生词表</h2>
+          </div>
+          <div class="result-actions">
+            <span id="resultMeta">尚未分析</span>
+            <button class="secondary compact" id="selectAllBtn" type="button">全选</button>
+            <button class="secondary compact" id="clearSelectBtn" type="button">取消选择</button>
+            <button class="primary compact" id="batchFavoriteBtn" type="button">收藏选中</button>
+          </div>
+        </div>
+        <div id="results" class="vocab-grid"></div>
+      </section>
+    </main>
+
+    <section class="notebook-section hidden" id="notebookSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Personal Notebook</p>
+          <h2 id="notebookTitle">个人单词本</h2>
+        </div>
+        <div class="notebook-tools">
+          <select id="dateSelect" aria-label="已有日期">
+            <option value="">全部日期</option>
+          </select>
+          <button class="secondary compact" id="refreshNotebook" type="button">刷新</button>
+        </div>
+      </div>
+
+      <div class="notebook-grid">
+        <div>
+          <div id="notebookList" class="notebook-list"></div>
+          <div id="notebookDetail" class="notebook-detail hidden"></div>
+        </div>
+
+        <section class="chat-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Supplement Assistant</p>
+              <h2>AI 补充助手</h2>
+            </div>
+          </div>
+          <div class="chat-box">
+            <textarea id="chatInput" rows="6" placeholder="可以输入单词、短语、句子，或补充学习要求"></textarea>
+            <button class="primary" id="chatBtn" type="button">AI 解析</button>
+          </div>
+          <div id="chatOutput" class="chat-output hidden"></div>
+        </section>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
